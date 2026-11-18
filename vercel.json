@@ -1,5 +1,6 @@
 {
   "routes": [
+    { "src": "^/lib/auxiliar-saude\\.js$", "dest": "/api/access" },
     {
       "src": "^/lib/secretaria-escolar(?:-conteudo|-art|-access)?\\.(?:js|json)$",
       "dest": "/api/access"

@@ -44,6 +44,7 @@ module.exports=async function handler(req,res){
   res.setHeader("Pragma","no-cache");
   res.setHeader("Referrer-Policy","no-referrer");
   res.setHeader("X-Content-Type-Options","nosniff");
+  if(req.method==="POST" && req.query?.manual==="auxiliarservicossaude") return require('../lib/auxiliar-saude').unlockAuxiliar(req,res);
   if(req.method==="POST" && String(req.query?.manual||"")==="secretariaescolar") return handleManualUnlock(req,res);
   if(req.method!=="GET"){
     res.setHeader("Allow","GET");

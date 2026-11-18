@@ -1161,7 +1161,7 @@ module.exports = async function handler(req, res) {
     renderedHtml = applyCatalogNormalization(renderedHtml);
     renderedHtml = enrichFarmacia(renderedHtml);
     renderedHtml = insertPedagogiaIbgp(renderedHtml);
-    res.end(renderedHtml);
+    res.end(require('../lib/auxiliar-saude').appendAuxiliar(renderedHtml));
   } catch (error) {
     res.statusCode = 500;
     res.setHeader('content-type', 'text/plain; charset=utf-8');
